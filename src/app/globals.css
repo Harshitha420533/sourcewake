@@ -1,0 +1,1224 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #06131b;
+  color: #d8e7eb;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  font-family: inherit;
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.sourcewake {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #06131b;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.topbar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 70px;
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 24px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #07141e,
+      #06131b
+    );
+
+  border-bottom:
+    1px solid
+    rgba(80, 190, 210, 0.15);
+}
+
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.brandIcon {
+  width: 37px;
+  height: 37px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: #4ed9e8;
+
+  border:
+    1px solid
+    rgba(75, 216, 232, 0.65);
+
+  background:
+    rgba(36, 142, 160, 0.08);
+}
+
+
+.brandName {
+  color: #dce8eb;
+
+  font-size: 19px;
+
+  font-weight: 600;
+
+  letter-spacing: 2px;
+}
+
+
+.brandTagline {
+  margin-top: 2px;
+
+  color: #718891;
+
+  font-size: 9px;
+
+  letter-spacing: 0.5px;
+}
+
+
+.headerRight {
+  display: flex;
+  align-items: center;
+
+  gap: 24px;
+}
+
+
+.iconButton {
+  position: relative;
+
+  width: 34px;
+  height: 34px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #82979f;
+
+  cursor: pointer;
+}
+
+
+.notificationDot {
+  position: absolute;
+
+  top: 4px;
+  right: 4px;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #ed7555;
+
+  box-shadow:
+    0 0 8px
+    rgba(237, 117, 85, 0.7);
+}
+
+
+.userArea {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #9eafb5;
+
+  font-size: 12px;
+}
+
+
+.userAvatar {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #12313a;
+
+  color: #5bdcea;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+  position: fixed;
+
+  left: 0;
+  top: 70px;
+  bottom: 0;
+
+  width: 53px;
+
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: #07151e;
+
+  border-right:
+    1px solid
+    rgba(74, 186, 207, 0.14);
+}
+
+
+.sideButton {
+  width: 53px;
+  height: 57px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  color: #607983;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+
+.sideButton:hover {
+  color: #55dcea;
+
+  background:
+    rgba(69, 213, 231, 0.05);
+}
+
+
+.sideButton.active {
+  color: #55ddea;
+
+  border-left:
+    3px solid
+    #4bddea;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(63, 215, 232, 0.14),
+      transparent
+    );
+}
+
+
+.sideSpacer {
+  flex: 1;
+}
+
+
+/* =========================================================
+   WORKSPACE
+========================================================= */
+
+.workspace {
+  position: fixed;
+
+  left: 53px;
+  right: 0;
+
+  top: 70px;
+  bottom: 0;
+}
+
+
+.mapArea {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  background: #071923;
+}
+
+
+/* =========================================================
+   MAP
+========================================================= */
+
+.sourcewakeMap {
+  position: absolute !important;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 1;
+
+  background: #071923;
+}
+
+
+/*
+  Make the normal OpenStreetMap tiles darker
+  and marine-looking.
+*/
+
+.sourcewakeMap .leaflet-tile {
+  filter:
+    brightness(0.53)
+    saturate(0.70)
+    contrast(1.08);
+}
+
+
+/* Slight blue atmospheric layer */
+
+.sourcewakeMap::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 500;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 20, 29, 0.22),
+      rgba(4, 20, 29, 0.02) 50%,
+      rgba(4, 20, 29, 0.20)
+    );
+}
+
+
+/* =========================================================
+   LEAFLET
+========================================================= */
+
+.leaflet-control-zoom {
+  margin-right: 16px !important;
+  margin-bottom: 115px !important;
+}
+
+
+.leaflet-control-zoom a {
+  background: #0a2029 !important;
+
+  color: #8fd9e1 !important;
+
+  border-color:
+    rgba(76, 186, 205, 0.25) !important;
+}
+
+
+.leaflet-control-zoom a:hover {
+  background: #10303b !important;
+}
+
+
+.leaflet-control-attribution {
+  background:
+    rgba(4, 15, 21, 0.72) !important;
+
+  color: #73888e !important;
+}
+
+
+.leaflet-control-attribution a {
+  color: #79b9c2 !important;
+}
+
+
+/* =========================================================
+   VESSEL MARKER
+========================================================= */
+
+.sourcewake-vessel {
+  background: transparent !important;
+
+  border: none !important;
+}
+
+
+.vesselOuter {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  border:
+    1px solid
+    rgba(77, 223, 237, 0.75);
+
+  background:
+    rgba(47, 204, 224, 0.12);
+
+  box-shadow:
+    0 0 18px
+    rgba(55, 215, 234, 0.45);
+}
+
+
+.vesselInner {
+  color: #65e8f1;
+
+  font-size: 11px;
+
+  transform: rotate(45deg);
+}
+
+
+/* =========================================================
+   INVESTIGATION PANEL
+========================================================= */
+
+.investigationPanel {
+  position: absolute;
+
+  z-index: 700;
+
+  left: 11px;
+  top: 13px;
+
+  width: 348px;
+
+  padding: 17px;
+
+  border-radius: 9px;
+
+  border:
+    1px solid
+    rgba(73, 203, 224, 0.48);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(8, 29, 39, 0.96),
+      rgba(5, 19, 28, 0.96)
+    );
+
+  box-shadow:
+    0 18px 40px
+    rgba(0, 0, 0, 0.36);
+
+  backdrop-filter: blur(18px);
+}
+
+
+.smallLabel {
+  color: #718991;
+
+  font-size: 9px;
+
+  letter-spacing: 1.4px;
+}
+
+
+.caseTitle {
+  margin-top: 5px;
+
+  color: #dce9ec;
+
+  font-size: 20px;
+
+  font-weight: 500;
+}
+
+
+.caseStatus {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  margin-top: 7px;
+
+  color: #6d858e;
+
+  font-size: 8px;
+
+  letter-spacing: 0.8px;
+}
+
+
+.caseStatus span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #46d8a9;
+
+  box-shadow:
+    0 0 8px
+    rgba(70, 216, 169, 0.7);
+}
+
+
+.candidateHeader {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 19px;
+  margin-bottom: 8px;
+
+  color: #718a93;
+
+  font-size: 9px;
+
+  letter-spacing: 1.1px;
+}
+
+
+.sourceSelector {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 5px 8px;
+
+  border-radius: 5px;
+
+  border:
+    1px solid
+    rgba(103, 143, 153, 0.30);
+
+  background: #0c242e;
+
+  color: #91a7ad;
+
+  font-size: 8px;
+}
+
+
+/* =========================================================
+   CANDIDATE CARDS
+========================================================= */
+
+.candidateCard {
+  margin-top: 9px;
+
+  padding: 12px;
+
+  border-radius: 9px;
+
+  border:
+    1px solid
+    rgba(102, 139, 149, 0.23);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(27, 48, 57, 0.94),
+      rgba(9, 26, 35, 0.96)
+    );
+}
+
+
+.selectedCandidate {
+  border-color:
+    rgba(68, 218, 235, 0.72);
+
+  box-shadow:
+    0 0 20px
+    rgba(63, 210, 229, 0.09);
+}
+
+
+.candidateTop {
+  display: flex;
+
+  align-items: center;
+}
+
+
+.rankText {
+  width: 47px;
+
+  color: #9db1b7;
+
+  font-size: 17px;
+}
+
+
+.candidateInfo {
+  flex: 1;
+}
+
+
+.shipName {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: #d9e6e9;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+.shipStatus {
+  margin-top: 4px;
+
+  color: #728a93;
+
+  font-size: 7px;
+
+  letter-spacing: 0.8px;
+}
+
+
+.score {
+  display: flex;
+  align-items: baseline;
+}
+
+
+.score strong {
+  color: #55e0ed;
+
+  font-size: 23px;
+
+  font-weight: 500;
+}
+
+
+.score span {
+  color: #718a92;
+
+  font-size: 9px;
+}
+
+
+.evidenceTitle {
+  margin-top: 11px;
+
+  padding-top: 8px;
+
+  border-top:
+    1px solid
+    rgba(126, 158, 166, 0.14);
+
+  color: #718991;
+
+  font-size: 7px;
+
+  letter-spacing: 1px;
+}
+
+
+.evidenceGrid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 7px;
+
+  margin-top: 8px;
+}
+
+
+.evidenceItem {
+  display: flex;
+  align-items: center;
+
+  color: #8ea4aa;
+
+  font-size: 8px;
+}
+
+
+.check,
+.cross {
+  width: 13px;
+  height: 13px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-right: 5px;
+
+  border-radius: 3px;
+
+  font-size: 9px;
+}
+
+
+.check {
+  background: #278b50;
+
+  color: #dcffe7;
+}
+
+
+.cross {
+  background: #8d3d35;
+
+  color: #ffdcd7;
+}
+
+
+/* =========================================================
+   LAYERS PANEL
+========================================================= */
+
+.layersPanel {
+  position: absolute;
+
+  z-index: 700;
+
+  right: 20px;
+  top: 13px;
+
+  width: 207px;
+
+  padding: 15px;
+
+  border-radius: 9px;
+
+  border:
+    1px solid
+    rgba(110, 153, 164, 0.30);
+
+  background:
+    rgba(8, 27, 36, 0.92);
+
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 18px 35px
+    rgba(0, 0, 0, 0.28);
+}
+
+
+.layersTitle {
+  margin-bottom: 8px;
+
+  color: #708a93;
+
+  font-size: 9px;
+
+  letter-spacing: 1.3px;
+}
+
+
+.layerRow {
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #bdccd1;
+
+  font-size: 11px;
+}
+
+
+.toggle {
+  width: 29px;
+  height: 16px;
+
+  padding: 2px;
+
+  border-radius: 20px;
+
+  background: #35464c;
+}
+
+
+.toggle div {
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+
+  background: #77878d;
+}
+
+
+.toggleOn {
+  background:
+    rgba(55, 210, 228, 0.28);
+}
+
+
+.toggleOn div {
+  transform: translateX(13px);
+
+  background: #62e5ef;
+
+  box-shadow:
+    0 0 8px
+    rgba(83, 225, 240, 0.75);
+}
+
+
+/* =========================================================
+   COORDINATES
+========================================================= */
+
+.coordinates {
+  position: absolute;
+
+  z-index: 700;
+
+  right: 27px;
+  top: 270px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  text-shadow:
+    0 2px 5px
+    rgba(0, 0, 0, 0.8);
+}
+
+
+.coordinates div {
+  display: flex;
+  flex-direction: column;
+
+  color: #c4d2d6;
+
+  font-size: 12px;
+
+  letter-spacing: 0.4px;
+}
+
+
+.coordinates span {
+  color: #718a92;
+
+  font-size: 7px;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   ORIGIN BADGE
+========================================================= */
+
+.originBadge {
+  position: absolute;
+
+  z-index: 700;
+
+  left: 54%;
+  top: 41%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 7px 10px;
+
+  border-radius: 5px;
+
+  border:
+    1px solid
+    rgba(255, 118, 79, 0.35);
+
+  background:
+    rgba(8, 20, 27, 0.82);
+
+  backdrop-filter: blur(8px);
+}
+
+
+.originDot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #ff7752;
+
+  box-shadow:
+    0 0 12px
+    rgba(255, 119, 82, 0.8);
+
+  animation: originPulse 1.7s infinite;
+}
+
+
+@keyframes originPulse {
+
+  0% {
+    box-shadow:
+      0 0 4px
+      rgba(255, 119, 82, 0.4);
+  }
+
+  50% {
+    box-shadow:
+      0 0 16px
+      rgba(255, 119, 82, 0.9);
+  }
+
+  100% {
+    box-shadow:
+      0 0 4px
+      rgba(255, 119, 82, 0.4);
+  }
+
+}
+
+
+.originBadge div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.originBadge strong {
+  color: #e2c7bd;
+
+  font-size: 8px;
+
+  letter-spacing: 0.7px;
+}
+
+
+.originBadge small {
+  margin-top: 2px;
+
+  color: #788e96;
+
+  font-size: 7px;
+}
+
+
+/* =========================================================
+   PLAY INCIDENT
+========================================================= */
+
+.playButton {
+  position: absolute;
+
+  z-index: 700;
+
+  left: 55%;
+  bottom: 105px;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 11px 21px;
+
+  border: none;
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #f47b4e,
+      #4ddce8
+    );
+
+  color: #08151b;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 25px
+    rgba(52, 202, 222, 0.25);
+}
+
+
+.playButton:hover {
+  transform:
+    translateX(-50%)
+    translateY(-2px);
+}
+
+
+/* =========================================================
+   TIMELINE
+========================================================= */
+
+.timeline {
+  position: absolute;
+
+  z-index: 700;
+
+  left: 30px;
+  right: 30px;
+
+  bottom: 12px;
+
+  height: 66px;
+}
+
+
+.timelineLabels {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  color: #708a93;
+
+  font-size: 8px;
+
+  letter-spacing: 1.2px;
+}
+
+
+.timelineLabels span:last-child {
+  letter-spacing: 0.5px;
+}
+
+
+.timelineLine {
+  position: relative;
+
+  margin-left: 80px;
+
+  margin-top: 11px;
+
+  height: 40px;
+}
+
+
+.timelineBase {
+  position: absolute;
+
+  top: 6px;
+  left: 0;
+  right: 0;
+
+  height: 2px;
+
+  background:
+    rgba(72, 195, 213, 0.35);
+}
+
+
+.timelineProgress {
+  position: absolute;
+
+  top: 6px;
+  left: 0;
+
+  width: 40%;
+
+  height: 2px;
+
+  background: #e97854;
+
+  box-shadow:
+    0 0 8px
+    rgba(233, 120, 84, 0.6);
+}
+
+
+.timelinePoint {
+  position: absolute;
+
+  top: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+.timelinePoint > span {
+  width: 14px;
+  height: 14px;
+
+  border-radius: 50%;
+
+  border:
+    3px solid
+    #5ddce9;
+
+  background: #071821;
+
+  box-shadow:
+    0 0 9px
+    rgba(76, 215, 232, 0.5);
+}
+
+
+.timelinePoint label {
+  margin-top: 5px;
+
+  color: #8299a0;
+
+  font-size: 8px;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   LIVE DATA
+========================================================= */
+
+.liveData {
+  position: absolute;
+
+  z-index: 700;
+
+  right: 20px;
+  bottom: 84px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 5px 8px;
+
+  border-radius: 4px;
+
+  border:
+    1px solid
+    rgba(71, 195, 215, 0.22);
+
+  background:
+    rgba(5, 20, 27, 0.78);
+
+  color: #71919a;
+
+  font-size: 7px;
+
+  letter-spacing: 0.8px;
+}
+
+
+.liveData span {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #4ddbb1;
+
+  box-shadow:
+    0 0 7px
+    rgba(77, 219, 177, 0.7);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .investigationPanel {
+    width: 315px;
+  }
+
+  .layersPanel {
+    width: 180px;
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .investigationPanel {
+    width: 285px;
+  }
+
+  .layersPanel {
+    display: none;
+  }
+
+  .originBadge {
+    display: none;
+  }
+
+}
